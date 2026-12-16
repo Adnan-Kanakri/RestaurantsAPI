@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Restaurants.API/Restaurants.API.csproj" />
+  <Project Path="Restaurants.Application/Restaurants.Application.csproj" />
+  <Project Path="Restaurants.Domain/Restaurants.Domain.csproj" />
+  <Project Path="Restaurants.InfraStructure/Restaurants.InfraStructure.csproj" />
+</Solution>

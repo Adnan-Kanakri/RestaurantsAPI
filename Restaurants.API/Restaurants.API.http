@@ -1,0 +1,18 @@
+@Restaurants.API_HostAddress = https://localhost:7023
+
+GET {{Restaurants.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+
+
+
+GET {{Restaurants.API_HostAddress}}/api/restaurants
+
+###
+
+@id=0
+GET {{Restaurants.API_HostAddress}}/api/restaurants/{{id}}
+
+###
