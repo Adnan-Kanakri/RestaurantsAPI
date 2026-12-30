@@ -12,7 +12,26 @@ GET {{Restaurants.API_HostAddress}}/api/restaurants
 
 ###
 
-@id=0
+@id=300
 GET {{Restaurants.API_HostAddress}}/api/restaurants/{{id}}
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/restaurants
+Content-Type: application/json
+
+{
+  "name": "Spicy Fork",
+  "description": "Authentic Mediterranean grill and fresh salads.",
+  "category": "Mediterranean",
+  "contactEmail": "contact@spicyfork.com",
+  "contactNumber": "+1-555-019-2834",
+  "hasDelivery": true,
+  "address": {
+    "city": "New York",
+    "street": "123 Main St",
+    "postalCode": "10001"
+  }
+}
 
 ###

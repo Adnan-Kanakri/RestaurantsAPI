@@ -1,7 +1,4 @@
 ﻿using Restaurants.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Restaurants.Domain.Repositories
 {
@@ -10,6 +7,16 @@ namespace Restaurants.Domain.Repositories
         Task<IEnumerable<Restaurant>> GetAllRestaurantsAsync();
 
         Task<Restaurant> GetRestaurantByIdAsync(int id);
+
+        Task DeleteRestaurant(Restaurant restaurant);
+
+        Task<int> CreateRestaurant(Restaurant restaurant);
+
+        Task<Restaurant> UpdateRestaurant(Restaurant restaurant);
+
+
+
+
 
     }
 }

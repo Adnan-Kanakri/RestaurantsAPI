@@ -12,6 +12,5 @@
         public int RestaurantId { get; set; }
 
 
-
     }
 }

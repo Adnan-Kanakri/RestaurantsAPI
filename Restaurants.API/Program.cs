@@ -3,6 +3,7 @@ using Restaurants.Application.Extensions;
 using Restaurants.InfraStructure.DataBase;
 using Restaurants.InfraStructure.Extensions;
 using Restaurants.InfraStructure.Seeders;
+using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,21 +11,28 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-
-
 builder.Services.AddInfraService(builder.Configuration, builder.Environment);
 builder.Services.AddApplicationService();
-
+builder.Services.AddFluentValidationAutoValidation();
 
 
 
 var app = builder.Build();
 
 
-var scope = app.Services.CreateScope();
 
-var seeder = scope.ServiceProvider.GetRequiredService<IRestaurantsSeeder>();
-await seeder.Seed();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<RestaurantsDbContext>();
+    await dbContext.Database.MigrateAsync();
+    var seeder = scope.ServiceProvider.GetRequiredService<IRestaurantsSeeder>();
+    await seeder.Seed();
+}
+
+
+
+
 
 
 
@@ -47,6 +55,7 @@ await seeder.Seed();
 // Configure the HTTP request pipeline.
 
 app.UseHttpsRedirection();
+
 
 app.UseAuthorization();
 

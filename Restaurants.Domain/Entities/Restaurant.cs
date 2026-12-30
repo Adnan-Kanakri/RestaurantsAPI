@@ -9,7 +9,7 @@ public class Restaurant
     public string Category { get; set; } = string.Empty;
     public string ContactEmail { get; set; } = string.Empty;
     public string ContactNumber { get; set; } = string.Empty;
-    public bool HasDelivery { get; set; }
+    public bool HasDelivery { get; set; } = default;
 
     public Address? Address { get; set; }
 
